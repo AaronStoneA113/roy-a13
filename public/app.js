@@ -69,6 +69,22 @@
   }
 
   if (welcomeScreen) {
+    const royEl = welcomeScreen.querySelector('.roy-glitch');
+    const royTurb = document.getElementById('royGlitchTurb');
+    let glitchTimer = null;
+    if (royEl && royTurb && !prefersReduced) {
+      royEl.addEventListener('pointerenter', () => {
+        clearInterval(glitchTimer);
+        let seed = 1;
+        glitchTimer = setInterval(() => {
+          seed = (seed % 40) + 1;
+          royTurb.setAttribute('seed', String(seed));
+          royTurb.setAttribute('baseFrequency', `0.002 ${(0.28 + Math.random() * 0.34).toFixed(2)}`);
+        }, 55);
+      });
+      royEl.addEventListener('pointerleave', () => clearInterval(glitchTimer));
+    }
+
     welcomeScreen.addEventListener('click', () => dismissWelcome(false));
     welcomeScreen.addEventListener('wheel', (e) => {
       e.preventDefault();

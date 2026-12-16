@@ -130,7 +130,7 @@ img {
   position: relative;
   display: inline-block;
   color: inherit;
-  transition: color 0.15s ease;
+  transition: color 0.12s ease;
 }
 
 .roy-glitch::before,
@@ -143,36 +143,49 @@ img {
 }
 
 .roy-glitch:hover {
-  color: var(--accent);
-  text-shadow: -2px 0 rgba(255, 77, 77, 0.7), 2px 0 rgba(246, 244, 239, 0.45);
+  color: #ff2a4b;
+  filter: url(#royGlitchFilter);
+  animation: royJitter 0.14s steps(2, end) infinite;
 }
 
 .roy-glitch:hover::before {
-  opacity: 0.9;
-  color: #ff2a2a;
-  animation: royGlitchTop 0.36s steps(2, end) infinite;
+  opacity: 0.95;
+  color: #ff0044;
+  mix-blend-mode: screen;
+  filter: url(#royGlitchFilter);
+  animation: royGlitchTop 0.16s steps(2, end) infinite;
 }
 
 .roy-glitch:hover::after {
-  opacity: 0.85;
-  color: #f6f4ef;
-  animation: royGlitchBot 0.36s steps(2, end) infinite;
+  opacity: 0.92;
+  color: #00f0ff;
+  mix-blend-mode: screen;
+  filter: url(#royGlitchFilter);
+  animation: royGlitchBot 0.18s steps(2, end) infinite;
+}
+
+@keyframes royJitter {
+  0% { transform: translate(0, 0) skewX(0deg); }
+  25% { transform: translate(-2px, 0) skewX(-3deg); }
+  50% { transform: translate(2px, -1px) skewX(2deg); }
+  75% { transform: translate(-1px, 1px) skewX(-2deg); }
+  100% { transform: translate(0, 0) skewX(0deg); }
 }
 
 @keyframes royGlitchTop {
-  0% { clip-path: inset(0 0 58% 0); transform: translate(-3px, -1px); }
-  25% { clip-path: inset(12% 0 42% 0); transform: translate(3px, 1px); }
-  50% { clip-path: inset(4% 0 65% 0); transform: translate(-2px, 0); }
-  75% { clip-path: inset(20% 0 38% 0); transform: translate(2px, -1px); }
-  100% { clip-path: inset(0 0 58% 0); transform: translate(-3px, -1px); }
+  0% { clip-path: inset(4% 0 62% 0); transform: translate(-7px, -1px); }
+  25% { clip-path: inset(28% 0 38% 0); transform: translate(6px, 0); }
+  50% { clip-path: inset(10% 0 54% 0); transform: translate(-8px, 1px); }
+  75% { clip-path: inset(46% 0 22% 0); transform: translate(5px, -1px); }
+  100% { clip-path: inset(4% 0 62% 0); transform: translate(-7px, -1px); }
 }
 
 @keyframes royGlitchBot {
-  0% { clip-path: inset(56% 0 0 0); transform: translate(3px, 1px); }
-  25% { clip-path: inset(45% 0 10% 0); transform: translate(-3px, -1px); }
-  50% { clip-path: inset(64% 0 2% 0); transform: translate(2px, 0); }
-  75% { clip-path: inset(48% 0 8% 0); transform: translate(-2px, 1px); }
-  100% { clip-path: inset(56% 0 0 0); transform: translate(3px, 1px); }
+  0% { clip-path: inset(54% 0 8% 0); transform: translate(7px, 1px); }
+  25% { clip-path: inset(18% 0 46% 0); transform: translate(-6px, 0); }
+  50% { clip-path: inset(66% 0 4% 0); transform: translate(8px, -1px); }
+  75% { clip-path: inset(34% 0 28% 0); transform: translate(-5px, 1px); }
+  100% { clip-path: inset(54% 0 8% 0); transform: translate(7px, 1px); }
 }
 
 .welcome-sub {

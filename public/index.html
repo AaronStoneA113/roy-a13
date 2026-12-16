@@ -49,6 +49,10 @@
         <feTurbulence id="rippleTurb" type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" result="noise" />
         <feDisplacementMap id="rippleDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
       </filter>
+      <filter id="royGlitchFilter" x="-25%" y="-10%" width="150%" height="120%">
+        <feTurbulence id="royGlitchTurb" type="fractalNoise" baseFrequency="0.002 0.42" numOctaves="1" seed="3" result="tear" />
+        <feDisplacementMap id="royGlitchDisp" in="SourceGraphic" in2="tear" scale="16" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
     </defs>
   </svg>
   <canvas id="bgShader" aria-hidden="true"></canvas>
