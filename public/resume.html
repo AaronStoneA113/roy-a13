@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abhishek Roy - Resume</title>
+  <meta name="description" content="Single-page resume of Abhishek Roy, B.Tech IT graduate building client-side web tools, Flutter desktop apps, and full-stack websites.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://roy-a13.pages.dev/resume.html">
+  <link rel="icon" type="image/svg+xml" href="assets/ar-logo.svg">
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface: #141517;
+      --surface-2: #1c1e22;
+      --border: rgba(246, 244, 239, 0.16);
+      --text: #f6f4ef;
+      --muted: #9699a2;
+      --accent: #ff4d4d;
+      --ink: #111827;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 820px;
+      margin: 0 auto 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #ff6666;
+      border-color: #ff6666;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .sheet {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #111827;
+      border-radius: 10px;
+      padding: 32px 38px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .resume-header {
+      border-bottom: 2px solid #111827;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .resume-header h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0b0d10;
+      margin-bottom: 4px;
+    }
+
+    .contact-line {
+      font-size: 11.8px;
+      color: #374151;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+    }
+
+    .contact-line a,
+    li a {
+      color: #111827;
+      text-decoration: none;
+      border-bottom: 1px solid #d1d5db;
+    }
+
+    section {
+      margin-bottom: 11px;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    h2 {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #111827;
+      border-bottom: 1px solid #d1d5db;
+      padding-bottom: 3px;
+      margin-bottom: 6px;
+    }
+
+    p {
+      font-size: 12.6px;
+      color: #1f2937;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 12.4px;
+      color: #1f2937;
+    }
+
+    .skills-list strong {
+      color: #0b0d10;
+    }
+
+    .entry {
+      margin-bottom: 8px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .entry-title {
+      font-size: 12.6px;
+      font-weight: 700;
+      color: #0b0d10;
+    }
+
+    .entry-title a {
+      color: #0b0d10;
+      text-decoration: none;
+    }
+
+    .entry-meta {
+      font-size: 11.4px;
+      color: #4b5563;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    ul {
+      padding-left: 16px;
+      margin-top: 2px;
+    }
+
+    li {
+      font-size: 12.3px;
+      color: #1f2937;
+      margin-bottom: 2px;
+    }
+
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .toolbar {
+        display: none !important;
+      }
+
+      .sheet {
+        max-width: none;
+        box-shadow: none;
+        border-radius: 0;
+        padding: 0;
+      }
+
+      .contact-line a,
+      .entry-title a,
+      li a {
+        border-bottom: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sheet {
+        padding: 20px 18px;
+      }
+      .entry-head {
+        flex-wrap: wrap;
+      }
+      .entry-meta {
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a class="btn" href="/">Back to Portfolio</a>
+    <div class="toolbar-actions">
+      <a class="btn" href="/Abhishek_Roy_Resume.pdf" download>Download PDF</a>
+      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <header class="resume-header">
+      <h1>Abhishek Roy</h1>
+      <div class="contact-line">
+        <span>Assam, India</span>
+        <span>|</span>
+        <a href="mailto:abhishekroy.1599@gmail.com">abhishekroy.1599@gmail.com</a>
+        <span>|</span>
+        <a href="tel:+918761947775">+91 87619 47775</a>
+        <span>|</span>
+        <a href="https://github.com/AaronStoneA113" target="_blank" rel="noopener noreferrer">github.com/AaronStoneA113</a>
+        <span>|</span>
+        <a href="https://roy-a13.pages.dev" target="_blank" rel="noopener noreferrer">roy-a13.pages.dev</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        B.Tech IT graduate building fast, privacy-first web utilities for everyday tasks alongside full-stack applications and Linux desktop software. Comfortable taking small single-page tools from scratch to live deployment on Cloudflare Pages, or shipping multi-module client sites with React, Node.js, Java, Python, and Flutter.
+      </p>
+    </section>
+
+    <section>
+      <h2>Technical Skills</h2>
+      <div class="skills-list">
+        <div><strong>Languages:</strong> Java, JavaScript (ES6+), Python, Dart, C, C++, SQL, HTML5, CSS3</div>
+        <div><strong>Web &amp; App Stack:</strong> React, Node.js, Flutter (Linux Desktop), Canvas API, Web Workers, REST APIs</div>
+        <div><strong>Databases &amp; Tools:</strong> PostgreSQL, MySQL, Git, Docker, Cloudflare Pages, Wrangler, Playwright, Linux</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title"><a href="https://onlypassport.pages.dev" target="_blank" rel="noopener noreferrer">Passport Photo Studio (onlypassport.pages.dev)</a></div>
+          <div class="entry-meta">HTML5 · Canvas API · Client-Side JS · Cloudflare Pages</div>
+        </div>
+        <ul>
+          <li>Built a zero-upload browser studio that produces 300 DPI passport photos and exact-millimeter A4 print sheets with crop, tilt, background replacement, cut guides, and Name/Date stamps.</li>
+          <li>Implemented local image tone adjustments and edge-preserving skin smoothing using plain browser APIs, keeping all user photos on-device.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title"><a href="https://onlyformprep.pages.dev" target="_blank" rel="noopener noreferrer">Form Prep Studio (onlyformprep.pages.dev)</a></div>
+          <div class="entry-meta">JavaScript · PDF-lib · PDF.js · Client-Side Compression</div>
+        </div>
+        <ul>
+          <li>Created an offline utility for Indian exam and portal uploads that resizes images to target KB limits, converts PDF pages to images, and merges mixed photos and PDFs locally.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title"><a href="https://onlyexif.pages.dev" target="_blank" rel="noopener noreferrer">OnlyExif (onlyexif.pages.dev)</a></div>
+          <div class="entry-meta">Binary Parsing · JavaScript · Lossless JPEG/PNG/WebP</div>
+        </div>
+        <ul>
+          <li>Wrote a client-side binary parser and stripper to inspect and remove GPS coordinates, camera tags, XMP, and IPTC metadata from JPEG, PNG, and WebP files without re-encoding pixels.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Andy Desktop (Linux AI Companion)</div>
+          <div class="entry-meta">Flutter · Dart · WebSocket · Linux</div>
+        </div>
+        <ul>
+          <li>Engineered a standalone Linux desktop assistant UI wired to local CLI agents with automatic backend fallback across Antigravity ACP, FreeLLMAPI, and local Ollama models, plus a Tailscale-accessible mobile web remote.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Chaotic Map Image Encryption (B.Tech Capstone)</div>
+          <div class="entry-meta">Python · Arnold Cat Map · Henon Map</div>
+        </div>
+        <ul>
+          <li>Implemented pixel-scrambling medical image encryption combining Arnold Cat Map and Henon Map transformations for patient record storage.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Client Work</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Freelance Web Developer - Smart Digital Edge</div>
+          <div class="entry-meta">2023 - 2026</div>
+        </div>
+        <ul>
+          <li>Designed, built, and deployed responsive websites for <a href="https://www.gurukulgroup.in/" target="_blank" rel="noopener noreferrer">Gurukul Group of Education Wing</a> (March 2026), WTD Company (June 2024), and OEP Architecture (June 2024).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education &amp; Certification</h2>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">B.Tech in Information Technology - North Eastern Hills University (NEHU)</div>
+          <div class="entry-meta">2018 - 2022 · CGPA: 8.05 / 10 (First Division)</div>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Certificate in Java Programming - Tool Room &amp; Training Centre (TRTC), Guwahati</div>
+          <div class="entry-meta">Ministry of MSME, Govt. of India · Mar - Apr 2021</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

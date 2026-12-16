@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://roy-a13.pages.dev/sitemap.xml

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="10" fill="#0b0c0e"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="8.5" stroke="#f6f4ef" stroke-opacity="0.18" stroke-width="1.5"/>
+  <!-- Corner crop accents -->
+  <path d="M2.5 14V2.5H14" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+  <path d="M61.5 50V61.5H50" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+  <!-- Sharp geometric A + R monogram -->
+  <path d="M13 46L22.5 18H27.5L32.5 34.5" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M16.5 36.5H28.5" stroke="#ff4d4d" stroke-width="3" stroke-linecap="square"/>
+  <path d="M35.5 46V18H46.5C50.6 18 53 20.4 53 24.4C53 28.4 50.6 30.8 46.5 30.8H35.5" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M44 31L52.5 46" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="square"/>
+</svg>

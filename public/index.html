@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Roy — Portfolio &amp; Offline Tools Hub</title>
+  <meta name="description" content="Abhishek Roy (Roy) — B.Tech IT graduate, full-stack developer, and creator of offline, zero-upload browser utilities including OnlyPassport, OnlyFormPrep, and OnlyExif." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://roy-a13.pages.dev/" />
+  <link rel="icon" type="image/svg+xml" href="assets/ar-logo.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Abhishek Roy — Portfolio &amp; Offline Tools Hub" />
+  <meta property="og:description" content="Single-purpose offline browser tools, Linux desktop software, and full-stack engineering." />
+  <meta property="og:url" content="https://roy-a13.pages.dev/" />
+  <meta property="og:image" content="https://roy-a13.pages.dev/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@ARoy_A13" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-loading">
+  <!-- Loading Screen -> Welcome Screen transition -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img src="assets/ar-logo.svg" width="64" height="64" alt="" class="preloader-logo" />
+    <div class="preloader-meta">
+      <span>ABHISHEK ROY</span>
+      <span class="preloader-pct" id="preloaderPct">000%</span>
+    </div>
+    <div class="preloader-track"><div class="preloader-fill" id="preloaderFill"></div></div>
+  </div>
+
+  <div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <filter id="liquidRipple" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence id="rippleTurb" type="fractalNoise" baseFrequency="0.015 0.025" numOctaves="2" result="noise" />
+        <feDisplacementMap id="rippleDisp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+  <canvas id="bgShader" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#welcomeHero" class="brand nav-jump" data-panel="0" aria-label="Abhishek Roy Home" title="Abhishek Roy" data-cursor="HOME">
+        <img src="assets/ar-logo.svg" width="34" height="34" alt="AR logo" class="brand-mark" />
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tools" class="nav-jump" data-panel="1">01 Tools</a>
+        <a href="#software" class="nav-jump" data-panel="2">02 Software</a>
+        <a href="#clients" class="nav-jump" data-panel="3">03 Clients</a>
+        <a href="#background" class="nav-jump" data-panel="4">04 Stack</a>
+      </nav>
+      <div class="topbar-actions">
+        <button type="button" class="cmd-btn magnetic" id="openTermBtn" aria-label="Open developer terminal" data-cursor="CLI">
+          <span>&gt;_</span>
+        </button>
+        <button type="button" class="cmd-btn magnetic" id="openPaletteBtn" aria-label="Open command palette" data-cursor="INDEX">
+          <span>Index</span>
+          <span class="cmd-kbd">⌘K</span>
+        </button>
+        <a href="resume.html" class="btn btn-sm btn-accent magnetic" data-cursor="CV">Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="h-stage" id="hStage">
+      <div class="h-track" id="hTrack">
+
+        <!-- PANEL 0: WELCOME -->
+        <section class="h-panel" id="welcomeHero" data-panel-idx="0">
+          <div class="h-panel-body">
+            <div class="container hero-grid">
+              <div class="hero-copy">
+                <div class="eyebrow">
+                  <span class="scramble-target" data-text="00 // WELCOME">00 // WELCOME</span>
+                  <span>·</span>
+                  <span id="istClock">ASSAM, IN</span>
+                </div>
+                <h1 class="hero-title">
+                  <span class="line-mask"><span class="line">Small tools for</span></span>
+                  <span class="line-mask"><span class="line accent">daily friction.</span></span>
+                  <span class="line-mask"><span class="line">Open to huge builds.</span></span>
+                </h1>
+                <p class="hero-lead">
+                  I am Abhishek Roy, a B.Tech IT graduate building fast, zero-upload browser utilities for everyday tasks alongside Linux desktop software and full-stack web applications.
+                </p>
+                <div class="hero-actions">
+                  <a href="#tools" class="btn btn-primary magnetic nav-jump" data-panel="1" data-cursor="GO">Explore Live Tools</a>
+                  <a href="resume.html" class="btn magnetic" data-cursor="CV">View Resume</a>
+                  <a href="Abhishek_Roy_Resume.pdf" class="btn magnetic" download data-cursor="PDF">Download PDF</a>
+                  <a href="mailto:abhishekroy.1599@gmail.com" class="btn magnetic" data-cursor="MAIL">Email Me</a>
+                </div>
+                <div class="telemetry-strip">
+                  <div class="telemetry-cell">
+                    <div class="telemetry-val">03</div>
+                    <div class="telemetry-lbl">Live Tools</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="telemetry-val">8.05</div>
+                    <div class="telemetry-lbl">B.Tech CGPA</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="telemetry-val">03</div>
+                    <div class="telemetry-lbl">Client Builds</div>
+                  </div>
+                  <div class="telemetry-cell">
+                    <div class="telemetry-val">0 MS</div>
+                    <div class="telemetry-lbl">Upload Delay</div>
+                  </div>
+                </div>
+                <div class="scroll-cue">Scroll down to glide sideways →</div>
+              </div>
+
+              <div class="crop-frame portrait-card portrait-trigger hero-portrait" role="button" tabindex="0" aria-label="Open Abhishek Roy business card" data-avatar="assets/portrait-hero.jpg" data-cursor="ID CARD">
+                <div class="portrait-media">
+                  <img src="assets/portrait-hero.jpg" width="864" height="1086" alt="Portrait of Abhishek Roy" />
+                  <span class="portrait-hint">ID Card ↗</span>
+                </div>
+                <div class="portrait-meta">
+                  <span>ABHISHEK ROY</span>
+                  <span>@ROY_A13</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="marquee-wrap" aria-hidden="true">
+            <div class="marquee-track" id="marqueeTrack">
+              <div class="marquee-item">
+                <span>ZERO-UPLOAD TOOLS</span><span class="dot"></span>
+                <span>300 DPI PASSPORT SHEETS</span><span class="dot"></span>
+                <span>CLIENT-SIDE PDF + KB RESIZE</span><span class="dot"></span>
+                <span>BINARY EXIF SCRUBBER</span><span class="dot"></span>
+                <span>FLUTTER LINUX AI COMPANION</span><span class="dot"></span>
+                <span>JAVA · PYTHON · REACT · NODE · K3S</span><span class="dot"></span>
+              </div>
+              <div class="marquee-item">
+                <span>ZERO-UPLOAD TOOLS</span><span class="dot"></span>
+                <span>300 DPI PASSPORT SHEETS</span><span class="dot"></span>
+                <span>CLIENT-SIDE PDF + KB RESIZE</span><span class="dot"></span>
+                <span>BINARY EXIF SCRUBBER</span><span class="dot"></span>
+                <span>FLUTTER LINUX AI COMPANION</span><span class="dot"></span>
+                <span>JAVA · PYTHON · REACT · NODE · K3S</span><span class="dot"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 1: OFFLINE TOOLS -->
+        <section class="h-panel" id="tools" data-panel-idx="1">
+          <div class="h-panel-body">
+            <div class="container">
+              <div class="section-head scroll-io">
+                <div>
+                  <div class="eyebrow scramble-target" data-text="01 // OFFLINE TOOLS HUB">01 // OFFLINE TOOLS HUB</div>
+                  <h2 class="section-title">Single-Purpose Browser Utilities</h2>
+                </div>
+                <p class="section-sub">
+                  No signups, no ads, and zero server uploads. Click any preview to inspect details.
+                </p>
+              </div>
+
+              <div class="tools-grid">
+                <article class="crop-frame spotlight-card tilt-card tool-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <div class="tool-shot preview-trigger" data-cursor="VIEW" data-title="OnlyPassport Studio" data-tag="300 DPI · CLIENT CANVAS" data-desc="Offline passport and visa photo studio supporting exact country crop presets, tilt correction, background cleanup, and 300 DPI print sheets (4x6 / A4)." data-img="assets/screens/onlypassport.jpg" data-live="https://onlypassport.pages.dev/" data-src="https://github.com/AaronStoneA113/passport-photo-studio">
+                    <img src="assets/screens/onlypassport.jpg" width="1280" height="720" alt="OnlyPassport Studio preview" loading="lazy" />
+                    <span class="shot-tag">300 DPI</span>
+                    <span class="shot-expand">Inspect</span>
+                  </div>
+                  <h3 class="card-title">OnlyPassport</h3>
+                  <p class="card-desc">
+                    Offline passport and visa photo studio. Crop to exact country presets, arrange print-ready 4x6 or A4 sheets, and export at 300 DPI.
+                  </p>
+                  <div class="card-links">
+                    <a href="https://onlypassport.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-cursor="OPEN">Launch Tool</a>
+                    <a href="https://github.com/AaronStoneA113/passport-photo-studio" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-cursor="CODE">Source</a>
+                  </div>
+                </article>
+
+                <article class="crop-frame spotlight-card tilt-card tool-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <div class="tool-shot preview-trigger" data-cursor="VIEW" data-title="OnlyFormPrep Studio" data-tag="PDF-LIB + PDF.JS · LOCAL" data-desc="Indian exam and application portal prepper. Compress images to strict KB ranges, resize exact pixel dimensions, convert PDF pages to images, and merge mixed documents offline." data-img="assets/screens/onlyformprep.jpg" data-live="https://onlyformprep.pages.dev/" data-src="https://github.com/AaronStoneA113/form-prep-studio">
+                    <img src="assets/screens/onlyformprep.jpg" width="1280" height="720" alt="OnlyFormPrep Studio preview" loading="lazy" />
+                    <span class="shot-tag">PDF + IMG</span>
+                    <span class="shot-expand">Inspect</span>
+                  </div>
+                  <h3 class="card-title">OnlyFormPrep</h3>
+                  <p class="card-desc">
+                    Exam and application portal prepper. Hit strict KB file-size targets, resize exact dimensions, and merge mixed photos and PDFs offline.
+                  </p>
+                  <div class="card-links">
+                    <a href="https://onlyformprep.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-cursor="OPEN">Launch Tool</a>
+                    <a href="https://github.com/AaronStoneA113/form-prep-studio" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-cursor="CODE">Source</a>
+                  </div>
+                </article>
+
+                <article class="crop-frame spotlight-card tilt-card tool-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <div class="tool-shot preview-trigger" data-cursor="VIEW" data-title="OnlyExif" data-tag="LOSSLESS BINARY PARSER" data-desc="Client-side binary parser and metadata stripper that reads and cleanly removes EXIF, GPS coordinates, XMP, and IPTC tags from JPEG, PNG, and WebP files without re-encoding." data-img="assets/screens/onlyexif.jpg" data-live="https://onlyexif.pages.dev/" data-src="https://github.com/AaronStoneA113/onlyexif">
+                    <img src="assets/screens/onlyexif.jpg" width="1280" height="720" alt="OnlyExif metadata stripper preview" loading="lazy" />
+                    <span class="shot-tag">LOSSLESS</span>
+                    <span class="shot-expand">Inspect</span>
+                  </div>
+                  <h3 class="card-title">OnlyExif</h3>
+                  <p class="card-desc">
+                    Inspect and losslessly strip EXIF, GPS coordinates, XMP, and camera metadata from JPEG, PNG, and WebP photos in the browser.
+                  </p>
+                  <div class="card-links">
+                    <a href="https://onlyexif.pages.dev/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-cursor="OPEN">Launch Tool</a>
+                    <a href="https://github.com/AaronStoneA113/onlyexif" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-cursor="CODE">Source</a>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2: SOFTWARE & SYSTEMS -->
+        <section class="h-panel" id="software" data-panel-idx="2">
+          <div class="h-panel-body">
+            <div class="container">
+              <div class="section-head scroll-io">
+                <div>
+                  <div class="eyebrow scramble-target" data-text="02 // SOFTWARE & SYSTEMS">02 // SOFTWARE &amp; SYSTEMS</div>
+                  <h2 class="section-title">Desktop &amp; Engineering Builds</h2>
+                </div>
+                <p class="section-sub">
+                  Local-first desktop software, backend architectures, and academic systems.
+                </p>
+              </div>
+
+              <div class="crop-frame spotlight-card feature-split scroll-io">
+                <div class="spotlight-glow"></div>
+                <div class="feature-shot preview-trigger" data-cursor="VIEW" data-title="Andy Desktop" data-tag="FLUTTER · DART · LINUX" data-desc="Standalone Linux desktop companion wired to local CLI agents with automatic backend fallback across Antigravity ACP, FreeLLMAPI, and Ollama, plus a Tailscale mobile web remote." data-img="assets/screens/andy-desktop.jpg">
+                  <img src="assets/screens/andy-desktop.jpg" width="1280" height="720" alt="Andy Desktop Flutter Linux AI assistant welcome UI" loading="lazy" />
+                  <span class="shot-expand">Inspect</span>
+                </div>
+                <div>
+                  <div class="feature-head">
+                    <img src="assets/andy-icon.png" width="256" height="256" alt="Andy icon" class="feature-icon" />
+                    <div>
+                      <div class="mono" style="font-size: 10px; color: var(--accent);">FEATURED BUILD</div>
+                      <h3 class="card-title" style="margin: 0;">Andy Desktop</h3>
+                    </div>
+                  </div>
+                  <p class="card-desc">
+                    Standalone Flutter Linux desktop companion wired to local CLI agents with automatic backend fallback across Antigravity ACP, FreeLLMAPI, and local Ollama models, plus a Tailscale web remote.
+                  </p>
+                  <div class="pill-row">
+                    <span class="pill">Flutter</span>
+                    <span class="pill">Dart</span>
+                    <span class="pill">WebSocket</span>
+                    <span class="pill">Linux Desktop</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="projects-list">
+                <div class="mini-card spotlight-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <h4>Exam Hall Seating Allocation</h4>
+                  <p>Prevents adjacent roll-number collisions across multi-hall exam seating.</p>
+                </div>
+                <div class="mini-card spotlight-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <h4>Graph Recommender Reachability</h4>
+                  <p>Evaluates path reachability across graph-based recommender networks.</p>
+                </div>
+                <div class="mini-card spotlight-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <h4>IoT Sensor Pipeline (Pi 3)</h4>
+                  <p>Raspberry Pi 3 telemetry pipeline logging live sensor streams.</p>
+                </div>
+                <div class="mini-card spotlight-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <h4>Cloud-Native k3s &amp; OpenFaaS</h4>
+                  <p>Lightweight Kubernetes (k3s) &amp; Helm serverless function deployments.</p>
+                </div>
+                <div class="mini-card spotlight-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <h4>Chaotic Map Image Encryption</h4>
+                  <p>Arnold Cat Map + Henon Map pixel scrambling for medical images.</p>
+                </div>
+                <div class="mini-card spotlight-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <h4>Stationary Management System</h4>
+                  <p>Inventory and billing application backed by relational SQL schemas.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 3: CLIENT WORK -->
+        <section class="h-panel" id="clients" data-panel-idx="3">
+          <div class="h-panel-body">
+            <div class="container">
+              <div class="section-head scroll-io">
+                <div>
+                  <div class="eyebrow scramble-target" data-text="03 // CLIENT WORK">03 // CLIENT WORK</div>
+                  <h2 class="section-title">Smart Digital Edge (2023–Present)</h2>
+                </div>
+                <p class="section-sub">
+                  Freelance web engineering delivered for education and commercial clients.
+                </p>
+              </div>
+
+              <div class="client-grid">
+                <article class="crop-frame spotlight-card tool-card scroll-io">
+                  <div class="spotlight-glow"></div>
+                  <div class="tool-shot preview-trigger" data-cursor="VIEW" data-title="Gurukul Group of Education Wing" data-tag="PRODUCTION · MAR 2026" data-desc="Production institutional web platform built with responsive course pages, Cloudinary-backed hero and gallery serverless APIs, and edge static hosting." data-img="assets/screens/gurukul.jpg" data-live="https://www.gurukulgroup.in/" data-src="https://github.com/AaronStoneA113/gurukul-website">
+                    <img src="assets/screens/gurukul.jpg" width="1280" height="720" alt="Gurukul Group of Education Wing website" loading="lazy" />
+                    <span class="shot-tag">MAR 2026</span>
+                    <span class="shot-expand">Inspect</span>
+                  </div>
+                  <h3 class="card-title">Gurukul Group of Education Wing</h3>
+                  <p class="card-desc">
+                    Production institutional website with dynamic Cloudinary-backed hero and gallery APIs, responsive course pages, and fast edge delivery.
+                  </p>
+                  <div class="card-links">
+                    <a href="https://www.gurukulgroup.in/" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" data-cursor="OPEN">Visit Site</a>
+                    <a href="https://github.com/AaronStoneA113/gurukul-website" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-cursor="CODE">Source</a>
+                  </div>
+                </article>
+
+                <div class="client-stack">
+                  <div class="mini-card spotlight-card scroll-io">
+                    <div class="spotlight-glow"></div>
+                    <div class="mono" style="font-size: 11px; color: var(--accent); margin-bottom: 6px;">JUN 2024 // PAST CLIENT</div>
+                    <h4>WTD Company Website</h4>
+                    <p>Corporate web presence designed and shipped for WTD under Smart Digital Edge.</p>
+                    <div class="card-links" style="margin-top: 12px;">
+                      <a href="https://github.com/AaronStoneA113/WTD" target="_blank" rel="noopener noreferrer" class="btn btn-sm" data-cursor="CODE">GitHub</a>
+                    </div>
+                  </div>
+                  <div class="mini-card spotlight-card scroll-io">
+                    <div class="spotlight-glow"></div>
+                    <div class="mono" style="font-size: 11px; color: var(--accent); margin-bottom: 6px;">JUN 2024 // PAST CLIENT</div>
+                    <h4>OEP Architecture Website</h4>
+                    <p>Portfolio and service showcase built for an architecture practice.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 4: BACKGROUND, SOCIALS, SUPPORT & FOOTER -->
+        <section class="h-panel" id="background" data-panel-idx="4">
+          <div class="h-panel-body">
+            <div class="container">
+              <div class="section-head scroll-io" style="margin-bottom: 14px;">
+                <div>
+                  <div class="eyebrow scramble-target" data-text="04 // BACKGROUND & CONNECT">04 // BACKGROUND &amp; CONNECT</div>
+                  <h2 class="section-title">Education, Stack &amp; Socials</h2>
+                </div>
+                <div class="social-row">
+                  <a href="https://github.com/AaronStoneA113" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub" title="GitHub (@AaronStoneA113)" data-cursor="CODE">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+                  </a>
+                  <a href="https://x.com/ARoy_A13" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="X" title="X (@ARoy_A13)" data-cursor="OPEN">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                  </a>
+                  <a href="https://instagram.com/roy_a13" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram" title="Instagram (@roy_a13)" data-cursor="OPEN">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                  </a>
+                  <a href="mailto:abhishekroy.1599@gmail.com" class="icon-btn" aria-label="Email" title="abhishekroy.1599@gmail.com" data-cursor="MAIL">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <div class="bg-grid-layout">
+                <div>
+                  <div class="info-panel scroll-io">
+                    <h3>Education &amp; Certification</h3>
+                    <div class="kv-row">
+                      <span class="kv-key">B.Tech IT</span>
+                      <span>North Eastern Hills University (2018–2022) · 8.05 CGPA</span>
+                    </div>
+                    <div class="kv-row">
+                      <span class="kv-key">Class XII / X</span>
+                      <span>CBSE · Vivekananda Kendra Vidyalaya (75.4% / 72%)</span>
+                    </div>
+                    <div class="kv-row">
+                      <span class="kv-key">Java Cert</span>
+                      <span>TRTC Guwahati · Ministry of MSME (2021)</span>
+                    </div>
+                  </div>
+
+                  <div class="info-panel scroll-io" style="margin-bottom: 0;">
+                    <h3>Technical Stack</h3>
+                    <div class="kv-row">
+                      <span class="kv-key">Languages</span>
+                      <span>Java, Python, JavaScript, C, C++, SQL, HTML5, CSS3</span>
+                    </div>
+                    <div class="kv-row">
+                      <span class="kv-key">Frontend</span>
+                      <span>React, Canvas API, Web Workers, Flutter</span>
+                    </div>
+                    <div class="kv-row">
+                      <span class="kv-key">Backend &amp; DB</span>
+                      <span>Node.js, Flask, REST APIs, PostgreSQL, MySQL, MariaDB, MongoDB</span>
+                    </div>
+                    <div class="kv-row">
+                      <span class="kv-key">Infra</span>
+                      <span>Docker, Kubernetes (k3s), Helm, Cloudflare Pages, Linux</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="crop-frame portrait-card portrait-trigger about-portrait scroll-io" role="button" tabindex="0" aria-label="Open Abhishek Roy business card" data-avatar="assets/portrait-about.jpg" data-cursor="ID CARD">
+                    <div class="portrait-media">
+                      <img src="assets/portrait-about.jpg" width="788" height="1080" alt="Abhishek Roy night portrait" loading="lazy" />
+                      <span class="portrait-hint">ID Card ↗</span>
+                    </div>
+                    <div class="portrait-meta">
+                      <span>ASSAM, INDIA</span>
+                      <span>OPEN TO ROLES</span>
+                    </div>
+                  </div>
+
+                  <div class="support-bar scroll-io">
+                    <span class="support-label">Support</span>
+                    <a href="https://buymeachai.in/roy_a13" target="_blank" rel="noopener noreferrer" class="support-btn" data-cursor="OPEN">
+                      <svg class="s-accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                      <span>Buy me a chai</span>
+                    </a>
+                    <a href="https://www.buymeacoffee.com/roy_a13" target="_blank" rel="noopener noreferrer" class="support-btn" data-cursor="OPEN">
+                      <svg class="s-accent" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                      <span>Buy me a coffee</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <footer class="footer">
+            <div class="container">
+              <div class="footer-row">
+                <div>ABHISHEK ROY · 2026</div>
+                <div class="footer-links">
+                  <button type="button" class="copy-email-btn" id="copyEmailBtn" data-email="abhishekroy.1599@gmail.com">abhishekroy.1599@gmail.com</button>
+                  <a href="https://github.com/AaronStoneA113" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a href="https://x.com/ARoy_A13" target="_blank" rel="noopener noreferrer">X (@ARoy_A13)</a>
+                  <a href="https://instagram.com/roy_a13" target="_blank" rel="noopener noreferrer">IG (@roy_a13)</a>
+                  <a href="resume.html">Resume</a>
+                  <a href="Abhishek_Roy_Resume.pdf" download>PDF</a>
+                </div>
+              </div>
+            </div>
+          </footer>
+        </section>
+
+      </div>
+    </div>
+
+    <nav class="chapter-rail" id="chapterRail" aria-label="Chapter progress">
+      <button type="button" class="rail-dot active nav-jump" data-panel="0" title="00 Welcome">00</button>
+      <button type="button" class="rail-dot nav-jump" data-panel="1" title="01 Offline Tools">01</button>
+      <button type="button" class="rail-dot nav-jump" data-panel="2" title="02 Software">02</button>
+      <button type="button" class="rail-dot nav-jump" data-panel="3" title="03 Clients">03</button>
+      <button type="button" class="rail-dot nav-jump" data-panel="4" title="04 Stack &amp; Footer">04</button>
+    </nav>
+  </main>
+
+  <!-- Command Palette -->
+  <div class="palette-backdrop" id="paletteBackdrop" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-box">
+      <input type="text" class="palette-input" id="paletteInput" placeholder="Jump to slide, tool, terminal, or resume..." autocomplete="off" />
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+  </div>
+
+  <!-- Tool Proof-Sheet Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" role="dialog" aria-modal="true" aria-label="Project preview">
+    <div class="lightbox-box crop-frame">
+      <div class="lightbox-head">
+        <div>
+          <div class="mono" style="font-size: 11px; color: var(--accent);" id="lightboxTag"></div>
+          <h3 class="card-title" style="margin: 2px 0 0;" id="lightboxTitle"></h3>
+        </div>
+        <button type="button" class="btn btn-sm" id="lightboxCloseBtn" aria-label="Close preview">Close [ESC]</button>
+      </div>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+      <div class="lightbox-foot">
+        <p class="card-desc" style="margin: 0; max-width: 560px;" id="lightboxDesc"></p>
+        <div class="card-links" id="lightboxActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Business Card Popup (triggered by clicking either portrait) -->
+  <div class="bcard-backdrop" id="bcardBackdrop" role="dialog" aria-modal="true" aria-label="Abhishek Roy Business Card">
+    <div class="bcard crop-frame" id="bcardEl">
+      <div class="bcard-sheen"></div>
+      <div class="bcard-top">
+        <div class="bcard-identity">
+          <img src="assets/portrait-hero.jpg" alt="Abhishek Roy" class="bcard-avatar" id="bcardAvatar" />
+          <div>
+            <h3 class="bcard-name">Abhishek Roy</h3>
+            <div class="bcard-role">Full-Stack &amp; Offline Web Tools Dev</div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-sm" id="bcardCloseBtn" aria-label="Close business card">Close [ESC]</button>
+      </div>
+
+      <div class="bcard-details">
+        <div>
+          <div class="bcard-field-lbl">Email</div>
+          <div class="bcard-field-val"><a href="mailto:abhishekroy.1599@gmail.com">abhishekroy.1599@gmail.com</a></div>
+        </div>
+        <div>
+          <div class="bcard-field-lbl">Phone</div>
+          <div class="bcard-field-val"><a href="tel:+918761947775">+91 87619 47775</a></div>
+        </div>
+        <div>
+          <div class="bcard-field-lbl">Location &amp; Education</div>
+          <div class="bcard-field-val">Assam, India · B.Tech IT (8.05)</div>
+        </div>
+        <div>
+          <div class="bcard-field-lbl">Socials</div>
+          <div class="bcard-socials">
+            <a href="https://github.com/AaronStoneA113" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub" title="GitHub (@AaronStoneA113)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"/></svg>
+            </a>
+            <a href="https://x.com/ARoy_A13" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="X" title="X (@ARoy_A13)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="https://instagram.com/roy_a13" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram" title="Instagram (@roy_a13)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bcard-actions">
+        <button type="button" class="btn btn-sm btn-primary" id="downloadVcfBtn">Save vCard (.vcf)</button>
+        <button type="button" class="btn btn-sm" id="bcardCopyEmailBtn">Copy Email</button>
+        <a href="resume.html" class="btn btn-sm btn-accent">View Resume</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Developer Terminal -->
+  <div class="term-backdrop" id="termBackdrop" role="dialog" aria-modal="true" aria-label="Developer Terminal">
+    <div class="term-box crop-frame">
+      <div class="term-head">
+        <span>roy@assam:~$ interactive-shell</span>
+        <button type="button" class="btn btn-sm" id="termCloseBtn" aria-label="Close terminal">Close [ESC]</button>
+      </div>
+      <div class="term-body" id="termBody">
+        <div class="term-line">Abhishek Roy // Portfolio Shell v1.0</div>
+        <div class="term-line">Type <span class="term-cmd">help</span> to list commands (try <span class="term-cmd">whoami</span>, <span class="term-cmd">tools</span>, <span class="term-cmd">open card</span>).</div>
+      </div>
+      <div class="term-input-row">
+        <span class="term-cmd">&gt;</span>
+        <input type="text" class="term-input" id="termInput" placeholder="help" autocomplete="off" />
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="shader-bg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
