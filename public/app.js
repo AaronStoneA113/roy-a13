@@ -39,34 +39,49 @@
     });
   }
 
-  function dismissWelcome() {
+  function dismissWelcome(immediate = false) {
     if (welcomeDismissed) return;
     welcomeDismissed = true;
-    document.body.classList.remove('is-loading');
+    window.scrollTo(0, 0);
     if (welcomeScreen) welcomeScreen.classList.add('dismissed');
-    if (typeof lenis !== 'undefined' && lenis) lenis.start();
     playWelcomeEntrance();
+
+    const unlock = () => {
+      window.scrollTo(0, 0);
+      document.body.classList.remove('is-loading');
+      if (typeof lenis !== 'undefined' && lenis) lenis.start();
+    };
+
+    if (immediate || prefersReduced) {
+      unlock();
+    } else {
+      setTimeout(unlock, 850);
+    }
   }
 
   function finishPreloader() {
     if (preloader) preloader.classList.add('done');
     if (!welcomeScreen || prefersReduced) {
-      dismissWelcome();
+      dismissWelcome(true);
     } else {
       if (typeof lenis !== 'undefined' && lenis) lenis.stop();
     }
   }
 
   if (welcomeScreen) {
-    welcomeScreen.addEventListener('click', dismissWelcome);
+    welcomeScreen.addEventListener('click', () => dismissWelcome(false));
     welcomeScreen.addEventListener('wheel', (e) => {
-      if (Math.abs(e.deltaY) > 4 || Math.abs(e.deltaX) > 4) dismissWelcome();
-    }, { passive: true });
-    welcomeScreen.addEventListener('touchmove', dismissWelcome, { passive: true });
+      e.preventDefault();
+      if (Math.abs(e.deltaY) > 4 || Math.abs(e.deltaX) > 4) dismissWelcome(false);
+    }, { passive: false });
+    welcomeScreen.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      dismissWelcome(false);
+    }, { passive: false });
     welcomeScreen.addEventListener('keydown', (e) => {
       if (['Enter', ' ', 'ArrowDown', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
-        dismissWelcome();
+        dismissWelcome(false);
       }
     });
   }

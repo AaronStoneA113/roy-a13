@@ -127,28 +127,12 @@ img {
 }
 
 .welcome-sub {
-  margin: 0 0 32px;
+  margin: 0;
   font-family: var(--font-mono);
   font-size: clamp(11px, 0.7rem + 0.15vw, 13px);
   letter-spacing: 0.08em;
   color: var(--muted);
   text-transform: uppercase;
-}
-
-.welcome-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border: 1px solid var(--border-strong);
-  border-radius: 999px;
-  background: rgba(20, 21, 23, 0.85);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  animation: pulseDot 2s infinite ease-in-out;
 }
 
 .preloader-logo {
