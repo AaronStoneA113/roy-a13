@@ -3,10 +3,12 @@
   const canHover = window.matchMedia('(hover: hover)').matches;
   const isHorizontal = () => window.innerWidth > 1024 && !prefersReduced && typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
 
-  // 1. Preloader -> Welcome Screen choreography
+  // 1. Preloader -> Welcome Screen -> First Page choreography
   const preloader = document.getElementById('preloader');
+  const welcomeScreen = document.getElementById('welcomeScreen');
   const pctEl = document.getElementById('preloaderPct');
   const fillEl = document.getElementById('preloaderFill');
+  let welcomeDismissed = false;
 
   function playWelcomeEntrance() {
     if (prefersReduced || typeof gsap === 'undefined') return;
@@ -37,10 +39,36 @@
     });
   }
 
-  function finishPreloader() {
+  function dismissWelcome() {
+    if (welcomeDismissed) return;
+    welcomeDismissed = true;
     document.body.classList.remove('is-loading');
-    if (preloader) preloader.classList.add('done');
+    if (welcomeScreen) welcomeScreen.classList.add('dismissed');
+    if (typeof lenis !== 'undefined' && lenis) lenis.start();
     playWelcomeEntrance();
+  }
+
+  function finishPreloader() {
+    if (preloader) preloader.classList.add('done');
+    if (!welcomeScreen || prefersReduced) {
+      dismissWelcome();
+    } else {
+      if (typeof lenis !== 'undefined' && lenis) lenis.stop();
+    }
+  }
+
+  if (welcomeScreen) {
+    welcomeScreen.addEventListener('click', dismissWelcome);
+    welcomeScreen.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) > 4 || Math.abs(e.deltaX) > 4) dismissWelcome();
+    }, { passive: true });
+    welcomeScreen.addEventListener('touchmove', dismissWelcome, { passive: true });
+    welcomeScreen.addEventListener('keydown', (e) => {
+      if (['Enter', ' ', 'ArrowDown', 'ArrowRight'].includes(e.key)) {
+        e.preventDefault();
+        dismissWelcome();
+      }
+    });
   }
 
   if (prefersReduced || !preloader) {
@@ -117,6 +145,7 @@
   function setActiveNav(idx) {
     navLinks.forEach((a) => a.classList.toggle('active', Number(a.dataset.panel) === idx));
     railDots.forEach((d) => d.classList.toggle('active', Number(d.dataset.panel) === idx));
+    document.body.classList.toggle('on-hero-slide', idx === 0);
     document.body.classList.toggle('on-footer-slide', idx === panels.length - 1);
     if (idx !== lastActiveIdx) {
       lastActiveIdx = idx;
@@ -124,6 +153,7 @@
       if (target) scrambleText(target);
     }
   }
+  document.body.classList.add('on-hero-slide');
 
   if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
