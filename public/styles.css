@@ -89,7 +89,7 @@ img {
   inset: 0;
   height: 100dvh;
   z-index: 220;
-  background: radial-gradient(circle at 50% 42%, rgba(255, 77, 77, 0.14) 0%, #0b0c0e 65%);
+  background: radial-gradient(circle at 50% 42%, rgba(255, 77, 77, 0.14) 0%, transparent 65%), #0b0c0e;
   display: flex;
   flex-direction: column;
   align-items: center;
