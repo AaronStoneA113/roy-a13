@@ -126,6 +126,55 @@ img {
   max-width: 14ch;
 }
 
+.roy-glitch {
+  position: relative;
+  display: inline-block;
+  color: inherit;
+  transition: color 0.15s ease;
+}
+
+.roy-glitch::before,
+.roy-glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.roy-glitch:hover {
+  color: var(--accent);
+  text-shadow: -2px 0 rgba(255, 77, 77, 0.7), 2px 0 rgba(246, 244, 239, 0.45);
+}
+
+.roy-glitch:hover::before {
+  opacity: 0.9;
+  color: #ff2a2a;
+  animation: royGlitchTop 0.36s steps(2, end) infinite;
+}
+
+.roy-glitch:hover::after {
+  opacity: 0.85;
+  color: #f6f4ef;
+  animation: royGlitchBot 0.36s steps(2, end) infinite;
+}
+
+@keyframes royGlitchTop {
+  0% { clip-path: inset(0 0 58% 0); transform: translate(-3px, -1px); }
+  25% { clip-path: inset(12% 0 42% 0); transform: translate(3px, 1px); }
+  50% { clip-path: inset(4% 0 65% 0); transform: translate(-2px, 0); }
+  75% { clip-path: inset(20% 0 38% 0); transform: translate(2px, -1px); }
+  100% { clip-path: inset(0 0 58% 0); transform: translate(-3px, -1px); }
+}
+
+@keyframes royGlitchBot {
+  0% { clip-path: inset(56% 0 0 0); transform: translate(3px, 1px); }
+  25% { clip-path: inset(45% 0 10% 0); transform: translate(-3px, -1px); }
+  50% { clip-path: inset(64% 0 2% 0); transform: translate(2px, 0); }
+  75% { clip-path: inset(48% 0 8% 0); transform: translate(-2px, 1px); }
+  100% { clip-path: inset(56% 0 0 0); transform: translate(3px, 1px); }
+}
+
 .welcome-sub {
   margin: 0;
   font-family: var(--font-mono);
