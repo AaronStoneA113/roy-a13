@@ -191,7 +191,7 @@
     gsap.registerPlugin(ScrollTrigger);
 
     if (isHorizontal() && hStage && hTrack && panels.length > 1) {
-      const skewTargets = gsap.utils.toArray('.tool-card, .feature-split, .mini-card');
+      const skewTargets = gsap.utils.toArray('.h-panel:not(#tools) .tool-card, .tools-carousel, .feature-split, .mini-card');
       hTween = gsap.to(hTrack, {
         x: () => -(hTrack.scrollWidth - window.innerWidth),
         ease: 'none',

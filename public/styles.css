@@ -983,8 +983,10 @@ body.on-footer-slide .chapter-rail {
   display: flex;
   gap: 18px;
   width: max-content;
-  animation: toolsLoop 58s linear infinite;
+  animation: toolsLoop 95s linear infinite;
   will-change: transform;
+  backface-visibility: hidden;
+  transform-style: preserve-3d;
 }
 
 .tools-carousel:hover .tools-grid,
