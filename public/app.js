@@ -286,16 +286,16 @@
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 
-  function goToPanel(idx) {
+  function goToPanel(idx, dur = 0.72) {
     const targetPanel = panels[idx];
     if (!targetPanel) return;
     if (hTween && hTween.scrollTrigger && isHorizontal()) {
       const st = hTween.scrollTrigger;
       const y = st.start + (idx / Math.max(1, panels.length - 1)) * (st.end - st.start);
-      if (lenis) lenis.scrollTo(y, { duration: 0.75 });
+      if (lenis) lenis.scrollTo(y, { duration: dur });
       else window.scrollTo(0, y);
     } else {
-      if (lenis) lenis.scrollTo(targetPanel, { offset: -60, duration: 0.75 });
+      if (lenis) lenis.scrollTo(targetPanel, { offset: -60, duration: dur });
       else targetPanel.scrollIntoView();
     }
   }
@@ -461,12 +461,15 @@
   const toolsTrack = document.getElementById('toolsTrack');
   if (toolsTrack && !toolsTrack.dataset.cloned) {
     toolsTrack.dataset.cloned = '1';
-    Array.from(toolsTrack.children).forEach((card) => {
-      const clone = card.cloneNode(true);
-      clone.setAttribute('aria-hidden', 'true');
-      clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
-      toolsTrack.appendChild(clone);
-    });
+    const baseCards = Array.from(toolsTrack.children);
+    for (let copy = 0; copy < 2; copy++) {
+      baseCards.forEach((card) => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+        toolsTrack.appendChild(clone);
+      });
+    }
   }
 
   document.querySelectorAll('.preview-trigger').forEach((trigger) => {
@@ -767,21 +770,49 @@
     }
   });
 
-  // Smooth single-wheel-notch navigation across horizontal slides
-  let wheelLock = false;
+  // Split-word smooth reveal on headings
+  if (!prefersReduced) {
+    document.querySelectorAll('.section-title').forEach((heading) => {
+      if (heading.dataset.splitDone) return;
+      heading.dataset.splitDone = '1';
+      const words = heading.textContent.trim().split(/\s+/);
+      heading.innerHTML = words
+        .map((w, i) => `<span class="word-mask"><span class="word-inner" style="transition-delay:${i * 45}ms">${w}</span></span>`)
+        .join(' ');
+    });
+    const titleObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('is-revealed');
+        });
+      },
+      { threshold: 0.2 }
+    );
+    document.querySelectorAll('.section-title').forEach((el) => titleObserver.observe(el));
+  }
+
+  // Smooth wheel navigation: normal single-step glide, rapid advance on fast scroll
+  let wheelLockUntil = 0;
+  let lastWheelAt = 0;
   window.addEventListener('wheel', (e) => {
     if (!isHorizontal()) return;
     if (document.body.classList.contains('is-welcome')) return;
     if (lbBackdrop?.classList.contains('open') || bcardBackdrop?.classList.contains('open') || termBackdrop?.classList.contains('open') || backdrop?.classList.contains('open')) return;
     if (Math.abs(e.deltaY) < 8) return;
     e.preventDefault();
-    if (wheelLock) return;
-    wheelLock = true;
+    const now = performance.now();
+    const isFast = Math.abs(e.deltaY) >= 80 || (now - lastWheelAt < 170);
+    lastWheelAt = now;
+    if (now < wheelLockUntil && !isFast) return;
+    if (now < wheelLockUntil && isFast && now - wheelLockUntil < -280) return;
+
     const activeDot = document.querySelector('.rail-dot.active');
     const cur = activeDot ? Number(activeDot.dataset.panel) : 0;
     const next = e.deltaY > 0 ? Math.min(panels.length - 1, cur + 1) : Math.max(0, cur - 1);
-    if (next !== cur) goToPanel(next);
-    setTimeout(() => { wheelLock = false; }, 650);
+    if (next !== cur) {
+      goToPanel(next, isFast ? 0.24 : 0.72);
+    }
+    wheelLockUntil = now + (isFast ? 210 : 520);
   }, { passive: false, capture: true });
 })();
 
