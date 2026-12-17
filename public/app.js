@@ -90,11 +90,11 @@
     welcomeScreen.addEventListener('wheel', (e) => {
       e.preventDefault();
       if (Math.abs(e.deltaY) > 4 || Math.abs(e.deltaX) > 4) dismissWelcome(false);
-    }, { passive: false });
+    }, { passive: false, capture: true });
     welcomeScreen.addEventListener('touchmove', (e) => {
       e.preventDefault();
       dismissWelcome(false);
-    }, { passive: false });
+    }, { passive: false, capture: true });
     welcomeScreen.addEventListener('keydown', (e) => {
       if (['Enter', ' ', 'ArrowDown', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();
@@ -782,7 +782,7 @@
     const next = e.deltaY > 0 ? Math.min(panels.length - 1, cur + 1) : Math.max(0, cur - 1);
     if (next !== cur) goToPanel(next);
     setTimeout(() => { wheelLock = false; }, 650);
-  }, { passive: false });
+  }, { passive: false, capture: true });
 })();
 
 (() => {
