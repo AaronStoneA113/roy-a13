@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
   <title>Abhishek Roy — Portfolio &amp; Offline Tools Hub</title>
   <meta name="description" content="Abhishek Roy (Roy) — B.Tech IT graduate, full-stack developer, and creator of offline, zero-upload browser utilities including OnlyPassport, OnlyFormPrep, and OnlyExif." />
   <meta name="robots" content="index, follow" />
@@ -22,10 +23,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="is-loading">
+<body class="is-loading is-welcome">
   <!-- Loading Screen -> Welcome Screen transition -->
   <div class="preloader" id="preloader" aria-hidden="true">
-    <img src="assets/ar-logo.svg" width="64" height="64" alt="" class="preloader-logo" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" class="ar-logo-svg preloader-logo" aria-hidden="true">
+      <defs><clipPath id="arBasePre"><rect x="0" y="0" width="64" height="46"/></clipPath></defs>
+      <rect width="64" height="64" rx="10" fill="#0b0c0e"/>
+      <rect x="2.5" y="2.5" width="59" height="59" rx="8.5" stroke="#f6f4ef" stroke-opacity="0.18" stroke-width="1.5"/>
+      <path d="M2.5 14V2.5H14" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+      <path d="M61.5 50V61.5H50" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+      <g clip-path="url(#arBasePre)">
+        <path d="M11.4 48L20 18H24.5L31.5 48" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M36 46V18H45.2C49.2 18 51.2 20.2 51.2 24.3" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M42 29.8L53.2 48" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt"/>
+      </g>
+      <path d="M9.5 39.8Q33 27.6 56.5 22.6Q34.5 35.6 9.5 39.8Z" fill="#ff4d4d"/>
+    </svg>
     <div class="preloader-meta">
       <span>ABHISHEK ROY</span>
       <span class="preloader-pct" id="preloaderPct">000%</span>
@@ -35,7 +48,19 @@
 
   <!-- First-Load Welcome Gate (click or scroll to enter) -->
   <div class="welcome-screen" id="welcomeScreen" role="button" tabindex="0" aria-label="Enter portfolio">
-    <img src="assets/ar-logo.svg" width="52" height="52" alt="" style="margin-bottom: 18px;" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="84" height="84" fill="none" class="ar-logo-svg welcome-logo" aria-hidden="true">
+      <defs><clipPath id="arBaseWel"><rect x="0" y="0" width="64" height="46"/></clipPath></defs>
+      <rect width="64" height="64" rx="10" fill="#0b0c0e"/>
+      <rect x="2.5" y="2.5" width="59" height="59" rx="8.5" stroke="#f6f4ef" stroke-opacity="0.18" stroke-width="1.5"/>
+      <path d="M2.5 14V2.5H14" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+      <path d="M61.5 50V61.5H50" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+      <g clip-path="url(#arBaseWel)">
+        <path d="M11.4 48L20 18H24.5L31.5 48" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M36 46V18H45.2C49.2 18 51.2 20.2 51.2 24.3" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+        <path d="M42 29.8L53.2 48" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt"/>
+      </g>
+      <path d="M9.5 39.8Q33 27.6 56.5 22.6Q34.5 35.6 9.5 39.8Z" fill="#ff4d4d"/>
+    </svg>
     <div class="welcome-kicker">ASSAM, INDIA · @ROY_A13</div>
     <h2 class="welcome-title">Welcome to <span class="roy-glitch" data-text="Roy">Roy</span>’s Workshop.</h2>
     <p class="welcome-sub" style="margin-bottom: 0;">Offline Tools · Full-Stack Systems · Client Builds</p>
@@ -61,7 +86,19 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <a href="#welcomeHero" class="brand nav-jump" data-panel="0" aria-label="Abhishek Roy Home" title="Abhishek Roy" data-cursor="HOME">
-        <img src="assets/ar-logo.svg" width="34" height="34" alt="AR logo" class="brand-mark" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="34" height="34" fill="none" class="ar-logo-svg brand-mark" role="img" aria-label="AR logo">
+          <defs><clipPath id="arBaseNav"><rect x="0" y="0" width="64" height="46"/></clipPath></defs>
+          <rect width="64" height="64" rx="10" fill="#0b0c0e"/>
+          <rect x="2.5" y="2.5" width="59" height="59" rx="8.5" stroke="#f6f4ef" stroke-opacity="0.18" stroke-width="1.5"/>
+          <path d="M2.5 14V2.5H14" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+          <path d="M61.5 50V61.5H50" stroke="#ff4d4d" stroke-width="2.5" stroke-linecap="square"/>
+          <g clip-path="url(#arBaseNav)">
+            <path d="M11.4 48L20 18H24.5L31.5 48" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+            <path d="M36 46V18H45.2C49.2 18 51.2 20.2 51.2 24.3" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt" stroke-linejoin="miter"/>
+            <path d="M42 29.8L53.2 48" stroke="#f6f4ef" stroke-width="3.4" stroke-linecap="butt"/>
+          </g>
+          <path d="M9.5 39.8Q33 27.6 56.5 22.6Q34.5 35.6 9.5 39.8Z" fill="#ff4d4d"/>
+        </svg>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#tools" class="nav-jump" data-panel="1">01 Tools</a>

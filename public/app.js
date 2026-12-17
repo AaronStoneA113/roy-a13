@@ -43,6 +43,7 @@
     if (welcomeDismissed) return;
     welcomeDismissed = true;
     window.scrollTo(0, 0);
+    document.body.classList.remove('is-welcome');
     if (welcomeScreen) welcomeScreen.classList.add('dismissed');
     playWelcomeEntrance();
 

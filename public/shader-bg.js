@@ -16,13 +16,20 @@
   `;
 
   const fsSource = `
+    #ifdef GL_FRAGMENT_PRECISION_HIGH
+    precision highp float;
+    #else
     precision mediump float;
+    #endif
+
     uniform vec2 uRes;
     uniform vec2 uMouse;
     uniform float uTime;
 
     float hash(vec2 p) {
-      return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
     }
 
     float noise(vec2 p) {
@@ -46,28 +53,41 @@
       vec2 m = uMouse / uRes.xy;
       m.x *= aspect;
 
-      float drift = noise(p * 2.2 + vec2(uTime * 0.08, -uTime * 0.05));
-      float drift2 = noise(p * 4.5 - vec2(uTime * 0.06, uTime * 0.04));
-      float wave = drift * 0.65 + drift2 * 0.35;
+      // Seamless periodic loop angle so time never overflows mobile float precision
+      float loop = mod(uTime, 628.31853);
+      vec2 flow1 = vec2(sin(loop * 0.22), cos(loop * 0.18)) * 1.15;
+      vec2 flow2 = vec2(cos(loop * 0.15), -sin(loop * 0.24)) * 1.35;
+
+      float drift = noise(p * 2.1 + flow1);
+      float drift2 = noise(p * 3.8 + flow2);
+      float wave = drift * 0.62 + drift2 * 0.38;
 
       // Obsidian base (#0b0c0e)
       vec3 col = vec3(0.043, 0.047, 0.055);
 
-      // Subtle atmospheric ember wave
-      col += vec3(0.11, 0.02, 0.025) * smoothstep(0.42, 0.88, wave) * 0.65;
+      // Continuous flowing atmospheric ember wave
+      col += vec3(0.14, 0.025, 0.03) * smoothstep(0.36, 0.86, wave) * 0.72;
 
-      // Interactive cursor spotlight
+      // Dual continuous orbiting ambient glow lobes (smooth on mobile & desktop)
+      vec2 orb1 = vec2((0.5 + 0.28 * sin(loop * 0.35)) * aspect, 0.5 + 0.24 * cos(loop * 0.27));
+      vec2 orb2 = vec2((0.5 + 0.26 * cos(loop * 0.23)) * aspect, 0.5 + 0.28 * sin(loop * 0.31));
+      float glow1 = smoothstep(0.72, 0.05, distance(p, orb1));
+      float glow2 = smoothstep(0.68, 0.08, distance(p, orb2));
+      col += vec3(0.13, 0.024, 0.028) * glow1 * 0.58;
+      col += vec3(0.06, 0.045, 0.065) * glow2 * 0.35;
+
+      // Interactive cursor / touch spotlight
       float d = distance(p, m);
       float spot = smoothstep(0.55, 0.02, d);
-      col += vec3(0.16, 0.035, 0.035) * spot * 0.9;
+      col += vec3(0.15, 0.032, 0.032) * spot * 0.85;
 
-      // Crisp micro film grain
-      float grain = (hash(gl_FragCoord.xy + fract(uTime) * 173.0) - 0.5) * 0.028;
+      // Subtle micro film grain
+      float grain = (hash(gl_FragCoord.xy + vec2(sin(loop * 1.7), cos(loop * 2.3)) * 24.0) - 0.5) * 0.022;
       col += grain;
 
       // Edge vignette
       float vig = uv.x * uv.y * (1.0 - uv.x) * (1.0 - uv.y);
-      col *= mix(0.76, 1.0, clamp(pow(16.0 * vig, 0.25), 0.0, 1.0));
+      col *= mix(0.74, 1.0, clamp(pow(16.0 * vig, 0.25), 0.0, 1.0));
 
       gl_FragColor = vec4(col, 1.0);
     }
@@ -125,9 +145,14 @@
 
   resize();
   window.addEventListener('resize', resize);
-  window.addEventListener('mousemove', (e) => {
-    targetX = e.clientX * dpr;
-    targetY = (window.innerHeight - e.clientY) * dpr;
+
+  const setPointer = (x, y) => {
+    targetX = x * dpr;
+    targetY = (window.innerHeight - y) * dpr;
+  };
+  window.addEventListener('mousemove', (e) => setPointer(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches && e.touches[0]) setPointer(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
