@@ -983,24 +983,9 @@ body.on-footer-slide .chapter-rail {
   display: flex;
   gap: 18px;
   width: max-content;
-  animation: toolsLoop 95s linear infinite;
   will-change: transform;
   backface-visibility: hidden;
   transform-style: preserve-3d;
-}
-
-.tools-carousel:hover .tools-grid,
-.tools-carousel:focus-within .tools-grid {
-  animation-play-state: paused;
-}
-
-@keyframes toolsLoop {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(calc(-33.333333% - 6px), 0, 0);
-  }
 }
 
 .tool-card {

@@ -459,16 +459,49 @@
   }
 
   const toolsTrack = document.getElementById('toolsTrack');
+  const toolsCarousel = document.getElementById('toolsCarousel');
   if (toolsTrack && !toolsTrack.dataset.cloned) {
     toolsTrack.dataset.cloned = '1';
     const baseCards = Array.from(toolsTrack.children);
-    for (let copy = 0; copy < 2; copy++) {
-      baseCards.forEach((card) => {
-        const clone = card.cloneNode(true);
-        clone.setAttribute('aria-hidden', 'true');
-        clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
-        toolsTrack.appendChild(clone);
-      });
+    baseCards.forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+      toolsTrack.appendChild(clone);
+    });
+
+    if (!prefersReduced) {
+      let offsetX = 0;
+      let lastTs = 0;
+      let paused = false;
+      const speedPxPerSec = 28;
+      const gapPx = 18;
+
+      toolsCarousel?.addEventListener('mouseenter', () => { paused = true; });
+      toolsCarousel?.addEventListener('mouseleave', () => { paused = false; });
+      toolsCarousel?.addEventListener('focusin', () => { paused = true; });
+      toolsCarousel?.addEventListener('focusout', () => { paused = false; });
+
+      function tickTools(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min((ts - lastTs) / 1000, 0.05);
+        lastTs = ts;
+
+        if (!paused) {
+          offsetX -= speedPxPerSec * dt;
+          const first = toolsTrack.firstElementChild;
+          if (first) {
+            const step = first.getBoundingClientRect().width + gapPx;
+            if (step > 0 && -offsetX >= step) {
+              offsetX += step;
+              toolsTrack.appendChild(first);
+            }
+          }
+          toolsTrack.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+        }
+        requestAnimationFrame(tickTools);
+      }
+      requestAnimationFrame(tickTools);
     }
   }
 
