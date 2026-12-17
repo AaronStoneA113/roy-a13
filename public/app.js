@@ -458,6 +458,17 @@
     unlockIfNoneOpen();
   }
 
+  const toolsTrack = document.getElementById('toolsTrack');
+  if (toolsTrack && !toolsTrack.dataset.cloned) {
+    toolsTrack.dataset.cloned = '1';
+    Array.from(toolsTrack.children).forEach((card) => {
+      const clone = card.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll('a, button, [tabindex]').forEach((el) => el.setAttribute('tabindex', '-1'));
+      toolsTrack.appendChild(clone);
+    });
+  }
+
   document.querySelectorAll('.preview-trigger').forEach((trigger) => {
     trigger.addEventListener('click', () => {
       if (!lbBackdrop) return;
@@ -755,6 +766,23 @@
       if (termBackdrop?.classList.contains('open')) closeTerminal();
     }
   });
+
+  // Smooth single-wheel-notch navigation across horizontal slides
+  let wheelLock = false;
+  window.addEventListener('wheel', (e) => {
+    if (!isHorizontal()) return;
+    if (document.body.classList.contains('is-welcome')) return;
+    if (lbBackdrop?.classList.contains('open') || bcardBackdrop?.classList.contains('open') || termBackdrop?.classList.contains('open') || backdrop?.classList.contains('open')) return;
+    if (Math.abs(e.deltaY) < 8) return;
+    e.preventDefault();
+    if (wheelLock) return;
+    wheelLock = true;
+    const activeDot = document.querySelector('.rail-dot.active');
+    const cur = activeDot ? Number(activeDot.dataset.panel) : 0;
+    const next = e.deltaY > 0 ? Math.min(panels.length - 1, cur + 1) : Math.max(0, cur - 1);
+    if (next !== cur) goToPanel(next);
+    setTimeout(() => { wheelLock = false; }, 650);
+  }, { passive: false });
 })();
 
 (() => {
@@ -767,80 +795,4 @@
   closeBtn?.addEventListener("click", () => setOpen(false));
   document.addEventListener("click", (e) => { if (!pop.hidden && !e.target.closest(".smoke-wrap")) setOpen(false); });
   window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) setOpen(false); });
-})();
-
-(() => {
-  const carousel = document.getElementById("toolsCarousel");
-  const track = document.getElementById("toolsTrack");
-  const dotsWrap = document.getElementById("toolsDots");
-  const prevBtn = document.getElementById("toolsPrevBtn");
-  const nextBtn = document.getElementById("toolsNextBtn");
-  if (!carousel || !track) return;
-
-  const cards = Array.from(track.children);
-  let index = 0;
-  let timer = null;
-
-  const perView = () => (window.innerWidth <= 639 ? 1 : window.innerWidth <= 1024 ? 2 : 3);
-  const maxIndex = () => Math.max(0, cards.length - perView());
-
-  const renderDots = () => {
-    if (!dotsWrap) return;
-    const count = maxIndex() + 1;
-    dotsWrap.innerHTML = "";
-    for (let i = 0; i < count; i++) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "carousel-dot" + (i === index ? " active" : "");
-      b.setAttribute("aria-label", `Show tools ${i + 1}`);
-      b.addEventListener("click", () => {
-        index = i;
-        update();
-      });
-      dotsWrap.appendChild(b);
-    }
-  };
-
-  const update = () => {
-    const max = maxIndex();
-    if (index > max) index = 0;
-    if (index < 0) index = max;
-    const cardW = cards[0] ? cards[0].getBoundingClientRect().width + 16 : 0;
-    track.style.transform = `translate3d(-${index * cardW}px, 0, 0)`;
-    if (dotsWrap) {
-      Array.from(dotsWrap.children).forEach((d, i) => d.classList.toggle("active", i === index));
-    }
-  };
-
-  const step = (dir) => {
-    const max = maxIndex();
-    index = index + dir;
-    if (index > max) index = 0;
-    if (index < 0) index = max;
-    update();
-  };
-
-  const startAuto = () => {
-    stopAuto();
-    timer = setInterval(() => step(1), 4500);
-  };
-  const stopAuto = () => {
-    if (timer) clearInterval(timer);
-    timer = null;
-  };
-
-  prevBtn?.addEventListener("click", () => step(-1));
-  nextBtn?.addEventListener("click", () => step(1));
-  carousel.addEventListener("mouseenter", stopAuto);
-  carousel.addEventListener("mouseleave", startAuto);
-  carousel.addEventListener("focusin", stopAuto);
-  carousel.addEventListener("focusout", startAuto);
-  window.addEventListener("resize", () => {
-    renderDots();
-    update();
-  });
-
-  renderDots();
-  update();
-  startAuto();
 })();

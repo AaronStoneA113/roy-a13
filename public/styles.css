@@ -968,7 +968,7 @@ body.on-footer-slide .chapter-rail {
   100% { transform: translateX(-50%); }
 }
 
-/* Tools Carousel Showcase */
+/* Tools Circular Marquee Showcase */
 .tools-carousel {
   position: relative;
 }
@@ -976,17 +976,33 @@ body.on-footer-slide .chapter-rail {
 .tools-viewport {
   overflow: hidden;
   width: 100%;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
 }
 
 .tools-grid {
   display: flex;
-  gap: 16px;
-  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: 18px;
+  width: max-content;
+  animation: toolsLoop 32s linear infinite;
   will-change: transform;
 }
 
+.tools-carousel:hover .tools-grid,
+.tools-carousel:focus-within .tools-grid {
+  animation-play-state: paused;
+}
+
+@keyframes toolsLoop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - 9px), 0, 0);
+  }
+}
+
 .tool-card {
-  flex: 0 0 calc((100% - 32px) / 3);
+  flex: 0 0 clamp(290px, 26vw, 370px);
   display: flex;
   flex-direction: column;
   padding: 14px;
@@ -994,66 +1010,12 @@ body.on-footer-slide .chapter-rail {
 }
 
 .carousel-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 14px;
-  gap: 12px;
-}
-
-.carousel-dots {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.carousel-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: none;
-  padding: 0;
-  background: var(--border-strong);
-  cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease;
-}
-
-.carousel-dot.active {
-  width: 24px;
-  background: var(--accent);
-}
-
-.carousel-nav {
-  display: flex;
-  gap: 8px;
-}
-
-.carousel-btn {
-  min-width: 38px;
-  min-height: 36px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 14px;
-  cursor: pointer;
-  transition: border-color 0.15s, color 0.15s;
-}
-
-.carousel-btn:hover {
-  border-color: var(--accent);
-  color: var(--accent);
-}
-
-@media (max-width: 1024px) {
-  .tool-card {
-    flex: 0 0 calc((100% - 16px) / 2);
-  }
+  display: none;
 }
 
 @media (max-width: 639px) {
   .tool-card {
-    flex: 0 0 100%;
+    flex: 0 0 280px;
   }
 }
 
