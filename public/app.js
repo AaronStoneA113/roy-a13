@@ -623,7 +623,7 @@
     } else if (cmd === 'whoami') {
       appendTerm('Abhishek Roy — B.Tech IT (NEHU, 8.05 CGPA), MSME Java Cert (2021), Assam, India.');
     } else if (cmd === 'tools') {
-      appendTerm('1. OnlyPassport -> https://onlypassport.pages.dev\n2. OnlyFormPrep -> https://onlyformprep.pages.dev\n3. OnlyExif     -> https://onlyexif.pages.dev');
+      appendTerm('1. OnlyPassport -> https://onlypassport.pages.dev\n2. OnlyFormPrep -> https://onlyformprep.pages.dev\n3. OnlyExif     -> https://onlyexif.pages.dev\n4. OnlyUPI      -> https://onlyupi.pages.dev\n5. ToolChest    -> https://toolchest.pages.dev');
     } else if (cmd === 'skills') {
       appendTerm('Java, Python, JS, C/C++, SQL | React, Flutter | Node, Flask, Postgres, MySQL, MongoDB | Docker, k3s, Helm');
     } else if (cmd === 'clients') {
@@ -647,6 +647,10 @@
         window.open('https://onlyformprep.pages.dev/', '_blank', 'noopener');
       } else if (target === 'onlyexif') {
         window.open('https://onlyexif.pages.dev/', '_blank', 'noopener');
+      } else if (target === 'onlyupi') {
+        window.open('https://onlyupi.pages.dev/', '_blank', 'noopener');
+      } else if (target === 'toolchest') {
+        window.open('https://toolchest.pages.dev/', '_blank', 'noopener');
       } else {
         appendTerm(`Unknown target "${target}". Try: tools, software, clients, stack, card, resume, onlypassport.`);
       }
@@ -677,6 +681,8 @@
     { label: 'Launch OnlyPassport', tag: 'Tool', action: () => window.open('https://onlypassport.pages.dev/', '_blank', 'noopener') },
     { label: 'Launch OnlyFormPrep', tag: 'Tool', action: () => window.open('https://onlyformprep.pages.dev/', '_blank', 'noopener') },
     { label: 'Launch OnlyExif', tag: 'Tool', action: () => window.open('https://onlyexif.pages.dev/', '_blank', 'noopener') },
+    { label: 'Launch OnlyUPI', tag: 'Tool', action: () => window.open('https://onlyupi.pages.dev/', '_blank', 'noopener') },
+    { label: 'Open ToolChest Directory', tag: 'Hub', action: () => window.open('https://toolchest.pages.dev/', '_blank', 'noopener') },
     { label: 'Open Developer Terminal', tag: 'CLI', action: openTerminal },
     { label: 'Open Business Card', tag: 'Contact', action: () => openBusinessCard('assets/portrait-hero.jpg') },
     { label: 'Open Resume (HTML)', tag: 'Resume', action: () => { window.location.href = 'resume.html'; } },
@@ -749,4 +755,16 @@
       if (termBackdrop?.classList.contains('open')) closeTerminal();
     }
   });
+})();
+
+(() => {
+  const btn = document.getElementById("smokeBtn");
+  const pop = document.getElementById("smokePopover");
+  const closeBtn = document.getElementById("smokeCloseBtn");
+  if (!btn || !pop) return;
+  const setOpen = (o) => { pop.hidden = !o; btn.setAttribute("aria-expanded", String(o)); };
+  btn.addEventListener("click", (e) => { e.stopPropagation(); setOpen(pop.hidden); });
+  closeBtn?.addEventListener("click", () => setOpen(false));
+  document.addEventListener("click", (e) => { if (!pop.hidden && !e.target.closest(".smoke-wrap")) setOpen(false); });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) setOpen(false); });
 })();
