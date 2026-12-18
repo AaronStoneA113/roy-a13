@@ -286,7 +286,7 @@
     window.addEventListener('load', () => ScrollTrigger.refresh());
   }
 
-  function goToPanel(idx, dur = 0.72) {
+  function goToPanel(idx, dur = 0.42) {
     const targetPanel = panels[idx];
     if (!targetPanel) return;
     if (hTween && hTween.scrollTrigger && isHorizontal()) {
@@ -843,9 +843,9 @@
     const cur = activeDot ? Number(activeDot.dataset.panel) : 0;
     const next = e.deltaY > 0 ? Math.min(panels.length - 1, cur + 1) : Math.max(0, cur - 1);
     if (next !== cur) {
-      goToPanel(next, isFast ? 0.24 : 0.72);
+      goToPanel(next, isFast ? 0.22 : 0.42);
     }
-    wheelLockUntil = now + (isFast ? 210 : 520);
+    wheelLockUntil = now + (isFast ? 180 : 320);
   }, { passive: false, capture: true });
 })();
 
