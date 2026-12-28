@@ -668,11 +668,11 @@
     if (cmd === 'help') {
       appendTerm('Commands: whoami, tools, skills, clients, socials, open <section|tool|card|resume>, clear');
     } else if (cmd === 'whoami') {
-      appendTerm('Abhishek Roy — B.Tech IT (NEHU, 8.05 CGPA), MSME Java Cert (2021), Assam, India.');
+      appendTerm('Abhishek Roy - B.Tech IT (NEHU, 8.05 CGPA), MSME Java Cert (2021), Assam, India.');
     } else if (cmd === 'tools') {
-      appendTerm('1. OnlyPassport -> https://onlypassport.pages.dev\n2. OnlyFormPrep -> https://onlyformprep.pages.dev\n3. OnlyExif     -> https://onlyexif.pages.dev\n4. OnlyUPI      -> https://onlyupi.pages.dev\n5. ToolChest    -> https://toolchest.pages.dev');
+      appendTerm('1. Précis       -> https://precis.pages.dev\n2. OnlyPassport -> https://onlypassport.pages.dev\n3. OnlyFormPrep -> https://onlyformprep.pages.dev\n4. OnlyExif     -> https://onlyexif.pages.dev\n5. OnlyFrame    -> https://onlyframe.pages.dev\n6. OnlyUPI      -> https://onlyupi.pages.dev\n7. ToolChest    -> https://toolchest.pages.dev');
     } else if (cmd === 'skills') {
-      appendTerm('Java, Python, JS, C/C++, SQL | React, Flutter | Node, Flask, Postgres, MySQL, MongoDB | Docker, k3s, Helm');
+      appendTerm('Java, Python, JS, TS, Dart, C/C++, SQL | React, Vite, Flutter | Node, Flask, Postgres, MySQL, MongoDB | Docker, k3s, Helm');
     } else if (cmd === 'clients') {
       appendTerm('Smart Digital Edge (2023-Present): Gurukul Group of Education Wing (gurukulgroup.in), WTD, OEP.');
     } else if (cmd === 'socials') {
@@ -688,18 +688,22 @@
         openBusinessCard('assets/portrait-hero.jpg');
       } else if (target === 'resume') {
         window.location.href = 'resume.html';
+      } else if (target === 'precis') {
+        window.open('https://precis.pages.dev/', '_blank', 'noopener,noreferrer');
       } else if (target === 'onlypassport') {
-        window.open('https://onlypassport.pages.dev/', '_blank', 'noopener');
+        window.open('https://onlypassport.pages.dev/', '_blank', 'noopener,noreferrer');
       } else if (target === 'onlyformprep') {
-        window.open('https://onlyformprep.pages.dev/', '_blank', 'noopener');
+        window.open('https://onlyformprep.pages.dev/', '_blank', 'noopener,noreferrer');
       } else if (target === 'onlyexif') {
-        window.open('https://onlyexif.pages.dev/', '_blank', 'noopener');
+        window.open('https://onlyexif.pages.dev/', '_blank', 'noopener,noreferrer');
+      } else if (target === 'onlyframe') {
+        window.open('https://onlyframe.pages.dev/', '_blank', 'noopener,noreferrer');
       } else if (target === 'onlyupi') {
-        window.open('https://onlyupi.pages.dev/', '_blank', 'noopener');
+        window.open('https://onlyupi.pages.dev/', '_blank', 'noopener,noreferrer');
       } else if (target === 'toolchest') {
-        window.open('https://toolchest.pages.dev/', '_blank', 'noopener');
+        window.open('https://toolchest.pages.dev/', '_blank', 'noopener,noreferrer');
       } else {
-        appendTerm(`Unknown target "${target}". Try: tools, software, clients, stack, card, resume, onlypassport.`);
+        appendTerm(`Unknown target "${target}". Try: tools, software, clients, stack, card, resume, precis, onlypassport, onlyframe.`);
       }
     } else {
       appendTerm(`Command not found: ${cmd}. Type "help".`);
@@ -725,11 +729,13 @@
     { label: '02 // Software & Systems (Slide 3)', tag: 'Slide', action: () => goToPanel(2) },
     { label: '03 // Client Work (Slide 4)', tag: 'Slide', action: () => goToPanel(3) },
     { label: '04 // Background & Socials (Slide 5)', tag: 'Slide', action: () => goToPanel(4) },
-    { label: 'Launch OnlyPassport', tag: 'Tool', action: () => window.open('https://onlypassport.pages.dev/', '_blank', 'noopener') },
-    { label: 'Launch OnlyFormPrep', tag: 'Tool', action: () => window.open('https://onlyformprep.pages.dev/', '_blank', 'noopener') },
-    { label: 'Launch OnlyExif', tag: 'Tool', action: () => window.open('https://onlyexif.pages.dev/', '_blank', 'noopener') },
-    { label: 'Launch OnlyUPI', tag: 'Tool', action: () => window.open('https://onlyupi.pages.dev/', '_blank', 'noopener') },
-    { label: 'Open ToolChest Directory', tag: 'Hub', action: () => window.open('https://toolchest.pages.dev/', '_blank', 'noopener') },
+    { label: 'Launch Précis', tag: 'Tool', action: () => window.open('https://precis.pages.dev/', '_blank', 'noopener,noreferrer') },
+    { label: 'Launch OnlyPassport', tag: 'Tool', action: () => window.open('https://onlypassport.pages.dev/', '_blank', 'noopener,noreferrer') },
+    { label: 'Launch OnlyFormPrep', tag: 'Tool', action: () => window.open('https://onlyformprep.pages.dev/', '_blank', 'noopener,noreferrer') },
+    { label: 'Launch OnlyExif', tag: 'Tool', action: () => window.open('https://onlyexif.pages.dev/', '_blank', 'noopener,noreferrer') },
+    { label: 'Launch OnlyFrame', tag: 'Tool', action: () => window.open('https://onlyframe.pages.dev/', '_blank', 'noopener,noreferrer') },
+    { label: 'Launch OnlyUPI', tag: 'Tool', action: () => window.open('https://onlyupi.pages.dev/', '_blank', 'noopener,noreferrer') },
+    { label: 'Open ToolChest Directory', tag: 'Hub', action: () => window.open('https://toolchest.pages.dev/', '_blank', 'noopener,noreferrer') },
     { label: 'Open Developer Terminal', tag: 'CLI', action: openTerminal },
     { label: 'Open Business Card', tag: 'Contact', action: () => openBusinessCard('assets/portrait-hero.jpg') },
     { label: 'Open Resume (HTML)', tag: 'Resume', action: () => { window.location.href = 'resume.html'; } },

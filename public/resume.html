@@ -7,7 +7,11 @@
   <title>Abhishek Roy - Resume</title>
   <meta name="description" content="Single-page resume of Abhishek Roy, B.Tech IT graduate building client-side web tools, Flutter desktop apps, and full-stack websites.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://roy-a13.pages.dev/resume.html">
+  <link rel="canonical" href="https://roy-a13.pages.dev/resume">
+  <meta property="og:title" content="Abhishek Roy - Resume">
+  <meta property="og:description" content="Single-page ATS-friendly resume of Abhishek Roy, B.Tech IT graduate.">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://roy-a13.pages.dev/resume">
   <link rel="icon" type="image/svg+xml" href="assets/ar-logo.svg">
   <style>
     :root {
@@ -160,6 +164,8 @@
 
     .entry {
       margin-bottom: 8px;
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
 
     .entry:last-child {
@@ -209,6 +215,10 @@
     }
 
     @media print {
+      :root {
+        color-scheme: light;
+      }
+
       body {
         background: #ffffff;
         padding: 0;
@@ -250,7 +260,7 @@
     <a class="btn" href="/">Back to Portfolio</a>
     <div class="toolbar-actions">
       <a class="btn" href="/Abhishek_Roy_Resume.pdf" download>Download PDF</a>
-      <button class="btn btn-primary" type="button" onclick="window.print()">Print / Save PDF</button>
+      <button class="btn btn-primary" type="button" id="printResumeBtn">Print / Save PDF</button>
     </div>
   </div>
 
@@ -280,9 +290,9 @@
     <section>
       <h2>Technical Skills</h2>
       <div class="skills-list">
-        <div><strong>Languages:</strong> Java, JavaScript (ES6+), Python, Dart, C, C++, SQL, HTML5, CSS3</div>
-        <div><strong>Web &amp; App Stack:</strong> React, Node.js, Flutter (Linux Desktop), Canvas API, Web Workers, REST APIs</div>
-        <div><strong>Databases &amp; Tools:</strong> PostgreSQL, MySQL, Git, Docker, Cloudflare Pages, Wrangler, Playwright, Linux</div>
+        <div><strong>Languages:</strong> Java, JavaScript (ES6+), TypeScript, Python, Dart, C, C++, SQL, HTML5, CSS3</div>
+        <div><strong>Web &amp; App Stack:</strong> React, Vite, Tailwind CSS, Node.js, Flask, Flutter (Linux Desktop), IndexedDB, Canvas API, WebSocket, REST APIs</div>
+        <div><strong>Databases &amp; Tools:</strong> PostgreSQL, MySQL, MariaDB, MongoDB, PDF-lib, PDF.js, Git, Docker, Kubernetes (k3s), Helm, Cloudflare Pages, Playwright, Linux</div>
       </div>
     </section>
 
@@ -291,42 +301,31 @@
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title"><a href="https://onlypassport.pages.dev" target="_blank" rel="noopener noreferrer">Passport Photo Studio (onlypassport.pages.dev)</a></div>
-          <div class="entry-meta">HTML5 · Canvas API · Client-Side JS · Cloudflare Pages</div>
+          <div class="entry-title"><a href="https://precis.pages.dev" target="_blank" rel="noopener noreferrer">Précis - Local-First Resume Builder (precis.pages.dev)</a></div>
+          <div class="entry-meta">React 19 · TypeScript · Vite · Tailwind CSS · IndexedDB</div>
         </div>
         <ul>
-          <li>Built a zero-upload browser studio that produces 300 DPI passport photos and exact-millimeter A4 print sheets with crop, tilt, background replacement, cut guides, and Name/Date stamps.</li>
-          <li>Implemented local image tone adjustments and edge-preserving skin smoothing using plain browser APIs, keeping all user photos on-device.</li>
+          <li>Built a local-first editorial resume builder supporting multiple variants in IndexedDB, PDF/JSON/YAML import (PDF.js), ATS keyword matching, BYOK AI tailoring, and crisp print-ready PDF export.</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title"><a href="https://onlyformprep.pages.dev" target="_blank" rel="noopener noreferrer">Form Prep Studio (onlyformprep.pages.dev)</a></div>
-          <div class="entry-meta">JavaScript · PDF-lib · PDF.js · Client-Side Compression</div>
+          <div class="entry-title"><a href="https://toolchest.pages.dev" target="_blank" rel="noopener noreferrer">ToolChest - Offline Browser Utilities Suite (toolchest.pages.dev)</a></div>
+          <div class="entry-meta">HTML5 · Canvas · PDF-lib · PDF.js · Cloudflare Pages</div>
         </div>
         <ul>
-          <li>Created an offline utility for Indian exam and portal uploads that resizes images to target KB limits, converts PDF pages to images, and merges mixed photos and PDFs locally.</li>
+          <li>Shipped 5 zero-upload client-side tools in one directory: <strong>OnlyPassport</strong> (300 DPI print sheets), <strong>OnlyFormPrep</strong> (strict-KB compression, PDF merge/convert), <strong>OnlyExif</strong> (lossless binary EXIF/GPS stripper), <strong>OnlyFrame</strong> (screenshot framing/redaction), and <strong>OnlyUPI</strong> (NPCI QR &amp; standee PDFs).</li>
         </ul>
       </div>
 
       <div class="entry">
         <div class="entry-head">
-          <div class="entry-title"><a href="https://onlyexif.pages.dev" target="_blank" rel="noopener noreferrer">OnlyExif (onlyexif.pages.dev)</a></div>
-          <div class="entry-meta">Binary Parsing · JavaScript · Lossless JPEG/PNG/WebP</div>
-        </div>
-        <ul>
-          <li>Wrote a client-side binary parser and stripper to inspect and remove GPS coordinates, camera tags, XMP, and IPTC metadata from JPEG, PNG, and WebP files without re-encoding pixels.</li>
-        </ul>
-      </div>
-
-      <div class="entry">
-        <div class="entry-head">
-          <div class="entry-title">Andy Desktop (Linux AI Companion)</div>
+          <div class="entry-title"><a href="https://github.com/AaronStoneA113/andy-desktop" target="_blank" rel="noopener noreferrer">Andy Desktop - Linux AI Companion (github.com/AaronStoneA113/andy-desktop)</a></div>
           <div class="entry-meta">Flutter · Dart · WebSocket · Linux</div>
         </div>
         <ul>
-          <li>Engineered a standalone Linux desktop assistant UI wired to local CLI agents with automatic backend fallback across Antigravity ACP, FreeLLMAPI, and local Ollama models, plus a Tailscale-accessible mobile web remote.</li>
+          <li>Engineered a standalone Linux desktop assistant UI wired to Antigravity ACP with automatic backend fallback across FreeLLMAPI and local Ollama models, web search context, daily token tracking, and a Tailscale-ready mobile web remote.</li>
         </ul>
       </div>
 
@@ -342,14 +341,15 @@
     </section>
 
     <section>
-      <h2>Client Work</h2>
+      <h2>Experience</h2>
       <div class="entry">
         <div class="entry-head">
           <div class="entry-title">Freelance Web Developer - Smart Digital Edge</div>
-          <div class="entry-meta">2023 - 2026</div>
+          <div class="entry-meta">2023 - Present</div>
         </div>
         <ul>
-          <li>Designed, built, and deployed responsive websites for <a href="https://www.gurukulgroup.in/" target="_blank" rel="noopener noreferrer">Gurukul Group of Education Wing</a> (March 2026), WTD Company (June 2024), and OEP Architecture (June 2024).</li>
+          <li>Designed, built, and deployed responsive institutional site for <a href="https://www.gurukulgroup.in/" target="_blank" rel="noopener noreferrer">Gurukul Group of Education Wing (gurukulgroup.in)</a> with optimized media delivery and clean static edge hosting (Mar 2026).</li>
+          <li>Delivered production business websites end-to-end for WTD Company and OEP Architecture (Jun 2024).</li>
         </ul>
       </div>
     </section>
@@ -370,5 +370,6 @@
       </div>
     </section>
   </main>
+  <script src="resume.js"></script>
 </body>
 </html>
