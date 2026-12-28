@@ -627,7 +627,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
   // 8. Interactive Developer Terminal (>_)
@@ -740,9 +740,9 @@
     { label: 'Open Business Card', tag: 'Contact', action: () => openBusinessCard('assets/portrait-hero.jpg') },
     { label: 'Open Resume (HTML)', tag: 'Resume', action: () => { window.location.href = 'resume.html'; } },
     { label: 'Download Resume (PDF)', tag: 'PDF', action: () => { window.location.href = 'Abhishek_Roy_Resume.pdf'; } },
-    { label: 'Instagram (@roy_a13)', tag: 'Social', action: () => window.open('https://instagram.com/roy_a13', '_blank', 'noopener') },
-    { label: 'X / Twitter (@ARoy_A13)', tag: 'Social', action: () => window.open('https://x.com/ARoy_A13', '_blank', 'noopener') },
-    { label: 'GitHub (@AaronStoneA113)', tag: 'Code', action: () => window.open('https://github.com/AaronStoneA113', '_blank', 'noopener') },
+    { label: 'Instagram (@roy_a13)', tag: 'Social', action: () => window.open('https://instagram.com/roy_a13', '_blank', 'noopener,noreferrer') },
+    { label: 'X / Twitter (@ARoy_A13)', tag: 'Social', action: () => window.open('https://x.com/ARoy_A13', '_blank', 'noopener,noreferrer') },
+    { label: 'GitHub (@AaronStoneA113)', tag: 'Code', action: () => window.open('https://github.com/AaronStoneA113', '_blank', 'noopener,noreferrer') },
     { label: 'Copy Email Address', tag: 'Contact', action: () => navigator.clipboard?.writeText('abhishekroy.1599@gmail.com') }
   ];
 

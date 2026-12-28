@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body class="is-loading is-welcome">
   <!-- Loading Screen -> Welcome Screen transition -->
@@ -324,13 +324,6 @@
                 </article>
               </div>
                 </div>
-                <div class="carousel-controls">
-                  <div class="carousel-dots" id="toolsDots" aria-label="Tool showcase pages"></div>
-                  <div class="carousel-nav">
-                    <button type="button" class="carousel-btn" id="toolsPrevBtn" aria-label="Previous tools" data-cursor="PREV">←</button>
-                    <button type="button" class="carousel-btn" id="toolsNextBtn" aria-label="Next tools" data-cursor="NEXT">→</button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
@@ -516,7 +509,7 @@
                     <h3>Technical Stack</h3>
                     <div class="kv-row">
                       <span class="kv-key">Languages</span>
-                      <span>Java, Python, JavaScript, C, C++, SQL, HTML5, CSS3</span>
+                      <span>Java, Python, JavaScript, TypeScript, Dart, C, C++, SQL, HTML5, CSS3</span>
                     </div>
                     <div class="kv-row">
                       <span class="kv-key">Frontend</span>
@@ -609,7 +602,7 @@
   <!-- Command Palette -->
   <div class="palette-backdrop" id="paletteBackdrop" role="dialog" aria-modal="true" aria-label="Command palette">
     <div class="palette-box">
-      <input type="text" class="palette-input" id="paletteInput" placeholder="Jump to slide, tool, terminal, or resume..." autocomplete="off" />
+      <input type="text" class="palette-input" id="paletteInput" aria-label="Search commands" placeholder="Jump to slide, tool, terminal, or resume..." autocomplete="off" />
       <div class="palette-list" id="paletteList"></div>
     </div>
   </div>
@@ -706,6 +699,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous"></script>
   <script src="shader-bg.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

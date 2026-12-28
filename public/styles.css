@@ -1015,10 +1015,6 @@ body.on-footer-slide .chapter-rail {
   opacity: 1;
 }
 
-.carousel-controls {
-  display: none;
-}
-
 @media (max-width: 639px) {
   .tool-card {
     flex: 0 0 280px;
