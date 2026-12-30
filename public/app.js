@@ -510,30 +510,80 @@
       let offsetX = 0;
       let lastTs = 0;
       let paused = false;
+      let dragging = false;
+      let dragStartX = 0;
+      let dragMoved = false;
       const speedPxPerSec = 28;
       const gapPx = 18;
 
+      function shiftTools(deltaX) {
+        offsetX += deltaX;
+        let first = toolsTrack.firstElementChild;
+        while (first) {
+          const step = first.getBoundingClientRect().width + gapPx;
+          if (step <= 0 || -offsetX < step) break;
+          offsetX += step;
+          toolsTrack.appendChild(first);
+          first = toolsTrack.firstElementChild;
+        }
+        let last = toolsTrack.lastElementChild;
+        while (last && offsetX > 0) {
+          const step = last.getBoundingClientRect().width + gapPx;
+          if (step <= 0) break;
+          offsetX -= step;
+          toolsTrack.insertBefore(last, toolsTrack.firstElementChild);
+          last = toolsTrack.lastElementChild;
+        }
+        toolsTrack.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+      }
+
       toolsCarousel?.addEventListener('mouseenter', () => { paused = true; });
-      toolsCarousel?.addEventListener('mouseleave', () => { paused = false; });
+      toolsCarousel?.addEventListener('mouseleave', () => {
+        paused = false;
+        dragging = false;
+      });
       toolsCarousel?.addEventListener('focusin', () => { paused = true; });
       toolsCarousel?.addEventListener('focusout', () => { paused = false; });
+
+      toolsCarousel?.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+          e.preventDefault();
+          shiftTools(-(e.deltaX || e.deltaY) * 1.4);
+        }
+      }, { passive: false });
+
+      toolsCarousel?.addEventListener('pointerdown', (e) => {
+        if (e.button !== 0) return;
+        dragging = true;
+        dragMoved = false;
+        dragStartX = e.clientX;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) dragMoved = true;
+        if (dragMoved) {
+          dragStartX = e.clientX;
+          shiftTools(dx);
+        }
+      });
+      window.addEventListener('pointerup', () => { dragging = false; });
+      window.addEventListener('pointercancel', () => { dragging = false; });
+      toolsCarousel?.addEventListener('click', (e) => {
+        if (dragMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragMoved = false;
+        }
+      }, true);
 
       function tickTools(ts) {
         if (!lastTs) lastTs = ts;
         const dt = Math.min((ts - lastTs) / 1000, 0.05);
         lastTs = ts;
 
-        if (!paused) {
-          offsetX -= speedPxPerSec * dt;
-          const first = toolsTrack.firstElementChild;
-          if (first) {
-            const step = first.getBoundingClientRect().width + gapPx;
-            if (step > 0 && -offsetX >= step) {
-              offsetX += step;
-              toolsTrack.appendChild(first);
-            }
-          }
-          toolsTrack.style.transform = `translate3d(${offsetX}px, 0, 0)`;
+        if (!paused && !dragging) {
+          shiftTools(-speedPxPerSec * dt);
         }
         requestAnimationFrame(tickTools);
       }
