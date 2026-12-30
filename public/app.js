@@ -37,6 +37,42 @@
       ease: 'power3.out',
       clearProps: 'transform,opacity'
     });
+
+    if (typeof anime !== 'undefined') {
+      anime({
+        targets: '.brand-mark path',
+        strokeDashoffset: [anime.setDashoffset, 0],
+        easing: 'cubicBezier(0.22, 1, 0.36, 1)',
+        duration: 900,
+        delay: anime.stagger(70)
+      });
+
+      document.querySelectorAll('.telemetry-val').forEach((el) => {
+        const raw = el.textContent.trim();
+        const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+        if (!match) return;
+        const target = parseFloat(match[1]);
+        const suffix = match[2];
+        const isFloat = match[1].includes('.');
+        const pad = !isFloat && match[1].startsWith('0') && match[1].length > 1;
+        const state = { val: 0 };
+        anime({
+          targets: state,
+          val: target,
+          duration: 950,
+          delay: 180,
+          easing: 'cubicBezier(0.22, 1, 0.36, 1)',
+          update: () => {
+            const num = isFloat
+              ? state.val.toFixed(2)
+              : pad
+                ? String(Math.round(state.val)).padStart(2, '0')
+                : String(Math.round(state.val));
+            el.textContent = `${num}${suffix}`;
+          }
+        });
+      });
+    }
   }
 
   function dismissWelcome(immediate = false) {
