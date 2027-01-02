@@ -760,7 +760,7 @@
     } else if (cmd === 'skills') {
       appendTerm('Java, Python, JS, TS, Dart, C/C++, SQL | React, Vite, Flutter | Node, Flask, Postgres, MySQL, MongoDB | Docker, k3s, Helm');
     } else if (cmd === 'clients') {
-      appendTerm('Smart Digital Edge (2023-Present): Gurukul Group of Education Wing (gurukulgroup.in), WTD, OEP.');
+      appendTerm('Freelance / Independent (Apr 2025-Present): Gurukul Group of Education Wing (gurukulgroup.in).\nSmart Digital Edge (Dec 2023-Mar 2025): WTD Company, OEP Architecture.');
     } else if (cmd === 'socials') {
       appendTerm('GitHub: @AaronStoneA113 | X: @ARoy_A13 | IG: @roy_a13 | Email: abhishekroy.1599@gmail.com');
     } else if (cmd.startsWith('open ')) {
